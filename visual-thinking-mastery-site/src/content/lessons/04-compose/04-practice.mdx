@@ -1,0 +1,350 @@
+---
+title: "Practice Exercises"
+lessonNumber: 4
+step: "Compose"
+pageNumber: 4
+totalPages: 5
+pageType: "practice"
+timeEstimate: 20
+description: "Hands-on composition analysis and testing"
+---
+
+import PracticeForm from "../../../components/Interactive/PracticeForm";
+
+## Practice: Analyzing and Testing Composition
+
+Work through these exercises to ensure your compositions are structurally sound.
+
+## Exercise 1: Five Elements Analysis
+
+Take your Post 1 visual translation from Lesson 3 and analyze its composition.
+
+<PracticeForm
+  client:load
+  exerciseId="compose-ex-1"
+  title="Five Elements Analysis"
+  fields={[
+    {
+      name: "visual_translation",
+      label: "Your Visual Translation (from Lesson 3)",
+      type: "textarea",
+      placeholder: "Paste or summarize your complete visual concept",
+    },
+    {
+      name: "focal_point",
+      label: "Element 1: Focal Point",
+      type: "textarea",
+      placeholder:
+        "Where should the eye land first? What type? (central/rule of thirds/contrast/size/isolation)\nWhy does this serve the essence?",
+    },
+    {
+      name: "hierarchy",
+      label: "Element 2: Visual Hierarchy",
+      type: "textarea",
+      placeholder:
+        "Primary (most important):\nSecondary (supporting):\nTertiary (background):\n\nHow are you creating this hierarchy? (size/contrast/position/etc.)",
+    },
+    {
+      name: "balance",
+      label: "Element 3: Balance",
+      type: "textarea",
+      placeholder:
+        "Type: Symmetrical / Asymmetrical / Radial\nWhy this type?\nDoes weight distribution feel right?",
+    },
+    {
+      name: "negative_space",
+      label: "Element 4: Negative Space",
+      type: "textarea",
+      placeholder:
+        "Where is empty space? (between/around/within)\nEstimated %:\nIs this ratio right for your purpose?",
+    },
+    {
+      name: "flow",
+      label: "Element 5: Flow",
+      type: "textarea",
+      placeholder:
+        "Pattern: Z/Circular/Linear/Triangular/Vertical/Other\nDescribe eye movement:\nDoes this flow support your essence?",
+    },
+  ]}
+/>
+
+## Exercise 2: Grayscale Test
+
+Imagine your composition in only black, white, and grays. Test if it still works.
+
+<PracticeForm
+  client:load
+  exerciseId="compose-ex-2"
+  title="Grayscale Test"
+  fields={[
+    {
+      name: "grayscale_description",
+      label: "Describe in Grayscale",
+      type: "textarea",
+      placeholder:
+        "Darkest areas (black/deep gray):\nMid-tones (medium grays):\nLightest areas (white/light gray):\nMain shapes/forms:",
+    },
+    {
+      name: "focal_point_test",
+      label: "Can you still identify the focal point?",
+      type: "text",
+      placeholder: "Yes/No - If no, what needs more contrast?",
+    },
+    {
+      name: "hierarchy_test",
+      label: "Is hierarchy still clear?",
+      type: "text",
+      placeholder: "Yes/No - If no, what's competing for attention?",
+    },
+    {
+      name: "balance_test",
+      label: "Does composition feel balanced?",
+      type: "text",
+      placeholder: "Yes/No - If no, what's throwing it off?",
+    },
+    {
+      name: "contrast_test",
+      label: "Is there enough contrast to guide the eye?",
+      type: "text",
+      placeholder: "Yes/No - If no, where do you need more contrast?",
+    },
+    {
+      name: "space_test",
+      label: "Does negative space still work?",
+      type: "text",
+      placeholder: "Yes/No - If no, what adjustment needed?",
+    },
+    {
+      name: "grayscale_pass",
+      label: "Overall: Does it pass the grayscale test?",
+      type: "text",
+      placeholder: "Yes/No - If no, what needs revision?",
+    },
+  ]}
+/>
+
+## Exercise 3: Thumbnail Test
+
+Test if your composition survives being shrunk to thumbnail size.
+
+<PracticeForm
+  client:load
+  exerciseId="compose-ex-3"
+  title="Thumbnail Test"
+  fields={[
+    {
+      name: "main_element",
+      label: "Can you identify the main element/concept at 3cm?",
+      type: "text",
+      placeholder: "Yes/No/Barely - If no/barely, explain issue",
+    },
+    {
+      name: "distinct",
+      label: "Does it remain visually distinct from other posts?",
+      type: "text",
+      placeholder: "Yes/No - What makes it distinct?",
+    },
+    {
+      name: "mood",
+      label: "Can you feel the mood/emotional tone?",
+      type: "text",
+      placeholder: "Yes/No - What conveys the mood?",
+    },
+    {
+      name: "too_much_detail",
+      label: "Is there too much detail that disappears?",
+      type: "text",
+      placeholder: "Yes/No - What to simplify?",
+    },
+    {
+      name: "thumbnail_fixes",
+      label: "If it doesn't work small, what fixes needed?",
+      type: "textarea",
+      placeholder:
+        "Reduce elements? Increase contrast? More negative space? Simplify forms?",
+    },
+    {
+      name: "thumbnail_pass",
+      label: "Overall: Does it pass the thumbnail test?",
+      type: "text",
+      placeholder: "Yes/No",
+    },
+  ]}
+/>
+
+## Exercise 4: Post 2 Quick Composition Check
+
+Rapid analysis for your second post.
+
+<PracticeForm
+  client:load
+  exerciseId="compose-ex-4"
+  title="Post 2 Composition Check"
+  fields={[
+    {
+      name: "post_2_essence",
+      label: "Post 2 Essence",
+      type: "text",
+      placeholder: "Your essence from Lesson 2",
+    },
+    {
+      name: "quick_analysis",
+      label: "Quick Composition Analysis",
+      type: "textarea",
+      placeholder:
+        "Focal point:\nHierarchy (1-2-3):\nBalance type:\nNegative space approach:\nFlow pattern:",
+    },
+    {
+      name: "grayscale_pass_2",
+      label: "Works in grayscale?",
+      type: "text",
+      placeholder: "Yes/No",
+    },
+    {
+      name: "thumbnail_pass_2",
+      label: "Works at thumbnail?",
+      type: "text",
+      placeholder: "Yes/No",
+    },
+    {
+      name: "adjustments_needed",
+      label: "If either test failed, what adjustments?",
+      type: "textarea",
+      placeholder: "Specific compositional changes needed",
+    },
+  ]}
+/>
+
+## Exercise 5: Alternative Compositions
+
+For one post, explore 2-3 different compositional approaches for the same metaphor.
+
+<PracticeForm
+  client:load
+  exerciseId="compose-ex-5"
+  title="Alternative Compositions"
+  fields={[
+    {
+      name: "same_metaphor",
+      label: "Same Metaphor (from Lesson 3)",
+      type: "text",
+      placeholder: 'e.g., "Light through translucent layers"',
+    },
+    {
+      name: "composition_a",
+      label: "Composition A",
+      type: "textarea",
+      placeholder:
+        "Focal point placement:\nBalance approach:\nNegative space strategy:\nWhen this works better:",
+    },
+    {
+      name: "composition_b",
+      label: "Composition B",
+      type: "textarea",
+      placeholder:
+        "Focal point placement:\nBalance approach:\nNegative space strategy:\nWhen this works better:",
+    },
+    {
+      name: "composition_c",
+      label: "Composition C (optional)",
+      type: "textarea",
+      placeholder:
+        "Focal point placement:\nBalance approach:\nNegative space strategy:\nWhen this works better:",
+    },
+    {
+      name: "why_matters",
+      label: "Why exploring alternatives matters",
+      type: "textarea",
+      placeholder: "What did you learn from trying different compositions?",
+    },
+  ]}
+/>
+
+## Example: Complete Composition Analysis
+
+### Visual Translation (from Lesson 3)
+
+"Three translucent horizontal layers suspended in space with soft ambient light passing vertically through them. Bottom layer denser and darker, middle layer with subtle texture and gentle glow, top layer lighter and refined. Significant negative space between layers."
+
+### Five Elements Analysis
+
+**1. Focal Point:**
+
+- • **Where:** Middle layer (where transformation/interpretation happens)
+- • **Type:** Central + contrast-based (subtle glow draws eye)
+- • **Why:** Essence is about "interpretive layer" — this IS the interpretive layer
+
+**2. Hierarchy:**
+
+- • **Primary:** Middle layer (brightest, most texture)
+- • **Secondary:** Light beam moving through layers
+- • **Tertiary:** Top and bottom layers, negative space
+- • **Created through:** Contrast (middle has subtle glow), texture (middle has detail), position (middle is focal plane)
+
+**3. Balance:**
+
+- • **Type:** Symmetrical (calm, structured, legitimate)
+- • **Why:** EAOS concept needs to feel systematic and trustworthy
+- • **Weight:** Evenly distributed — three layers of similar visual weight, centered
+
+**4. Negative Space:**
+
+- • **Where:** Between all three layers, around entire composition
+- • **Percentage:** ~60% negative space
+- • **Why:** Shows separation between phases, creates breathing room, emphasizes simplicity
+
+**5. Flow:**
+
+- • **Pattern:** Vertical (bottom → middle → top)
+- • **Eye movement:** Enters at bottom, moves through middle (lingers), exits at top
+- • **Supports essence:** Mimics journey from data → interpretation → understanding
+
+### Grayscale Test
+
+**Grayscale description:**
+
+- • Bottom layer: Dark gray (#333)
+- • Middle layer: Medium gray (#888) with subtle lighter area
+- • Top layer: Light gray (#CCC)
+- • Background: White/off-white
+- • Light: Gradient from medium to light gray
+
+**Test results:**
+
+- • ✅ Focal point clear (middle layer has contrast)
+- • ✅ Hierarchy obvious (tonal progression)
+- • ✅ Balance works (symmetrical, centered)
+- • ✅ Contrast guides eye (dark → medium → light)
+- • ✅ Negative space visible and intentional
+
+**Passes grayscale test:** ✅ Yes
+
+### Thumbnail Test
+
+**At 3cm:**
+
+- • ✅ Can identify three horizontal layers
+- • ✅ Distinct from typical business visuals
+- • ✅ Calm, contemplative mood still apparent
+- • ✅ Focal point (middle layer) still visible
+- • ⚠️ Subtle glow might disappear — consider increasing
+
+**Adjustment:** Slightly increase luminosity of middle layer for thumbnail
+
+**Passes thumbnail test:** ✅ Yes (with minor tweak)
+
+## Success Checklist
+
+Before moving to the next page, verify:
+
+- [ ] I've analyzed composition for both posts
+- [ ] I've completed grayscale test for at least one visual
+- [ ] I've completed thumbnail test for my visuals
+- [ ] Both tests passed OR I know what adjustments are needed
+- [ ] I understand why each compositional choice supports essence
+
+## Next: AI Tools for Composition
+
+The final page provides AI prompt templates for generating composition-focused visuals and refining structure.
+
+> _"Same metaphor, different composition = completely different impact."_

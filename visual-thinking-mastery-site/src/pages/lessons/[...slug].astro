@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import LessonLayout from '../../layouts/LessonLayout.astro';
+
+export async function getStaticPaths() {
+  const lessons = await getCollection('lessons');
+
+  return lessons.map((lesson) => ({
+    params: { slug: lesson.slug },
+    props: { lesson },
+  }));
+}
+
+const { lesson } = Astro.props;
+const { Content } = await lesson.render();
+
+// Get all lessons to determine previous/next
+const allLessons = await getCollection('lessons');
+const sortedLessons = allLessons.sort((a, b) => {
+  if (a.data.lessonNumber !== b.data.lessonNumber) {
+    return a.data.lessonNumber - b.data.lessonNumber;
+  }
+  return a.data.pageNumber - b.data.pageNumber;
+});
+
+const currentIndex = sortedLessons.findIndex(l => l.slug === lesson.slug);
+const previousLesson = currentIndex > 0 ? sortedLessons[currentIndex - 1] : undefined;
+const nextLesson = currentIndex < sortedLessons.length - 1 ? sortedLessons[currentIndex + 1] : undefined;
+
+// Check if we're at the last page of a lesson
+const isLastPageOfLesson = lesson.data.pageNumber === lesson.data.totalPages;
+const isNextLessonDifferent = nextLesson && nextLesson.data.lessonNumber !== lesson.data.lessonNumber;
+
+// Check if we're at the first page of a lesson
+const isFirstPageOfLesson = lesson.data.pageNumber === 1;
+const isPreviousLessonDifferent = previousLesson && previousLesson.data.lessonNumber !== lesson.data.lessonNumber;
+
+// If at first page of lesson and previous is a different lesson, show lesson name
+const previousLessonTitle = previousLesson?.data.title.replace(/ - Overview$/, '').replace(/^(Bonus: |Appendix: )/, '');
+
+const previous = previousLesson ? {
+  title: isFirstPageOfLesson && isPreviousLessonDifferent
+    ? `Previous Lesson: ${previousLessonTitle}`
+    : previousLesson.data.title,
+  href: `/lessons/${previousLesson.slug}`
+} : undefined;
+
+// If at last page of lesson and next is a different lesson, show lesson name instead of page title
+// Extract the main lesson title from the next lesson's title (remove " - Overview" suffix if present)
+const nextLessonTitle = nextLesson?.data.title.replace(/ - Overview$/, '').replace(/^(Bonus: |Appendix: )/, '');
+
+const next = nextLesson ? {
+  title: isLastPageOfLesson && isNextLessonDifferent
+    ? `Next Lesson: ${nextLessonTitle}`
+    : nextLesson.data.title,
+  href: `/lessons/${nextLesson.slug}`
+} : undefined;
+---
+
+<LessonLayout frontmatter={lesson.data} previous={previous} next={next}>
+  <Content />
+</LessonLayout>

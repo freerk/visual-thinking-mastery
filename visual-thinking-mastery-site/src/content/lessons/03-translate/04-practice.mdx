@@ -1,0 +1,335 @@
+---
+title: "Practice Exercises"
+lessonNumber: 3
+step: "Translate"
+pageNumber: 4
+totalPages: 6
+pageType: "practice"
+timeEstimate: 25
+description: "Hands-on practice translating essence into visual concepts"
+---
+
+import PracticeForm from "../../../components/Interactive/PracticeForm";
+
+## Practice: Translating Your Essence
+
+Work through these exercises to master the three-lens translation system.
+
+## Exercise 1: Lens 1 — Finding Your Metaphor
+
+Take your first post's essence and work through the metaphor-finding process.
+
+<PracticeForm
+  client:load
+  exerciseId="translate-ex-1"
+  title="Metaphor Discovery"
+  fields={[
+    {
+      name: "essence",
+      label: "Your Essence (from Lesson 2)",
+      type: "text",
+      placeholder: 'e.g., "Translation that reveals what numbers hide"',
+    },
+    {
+      name: "core_behavior",
+      label: "Core Behavior / Key Action",
+      type: "textarea",
+      placeholder:
+        "What is the KEY ACTION or PROPERTY in your essence? (revealing, connecting, transforming, etc.)",
+    },
+    {
+      name: "metaphor_options",
+      label: "Observable Metaphor Options (5-8)",
+      type: "textarea",
+      placeholder:
+        "What physical things exhibit this behavior?\n1. \n2. \n3. \n4. \n5.",
+    },
+    {
+      name: "selected_metaphor",
+      label: "Selected Primary Metaphor",
+      type: "text",
+      placeholder: "Which metaphor feels most aligned?",
+    },
+    {
+      name: "why_this_metaphor",
+      label: "Why This Metaphor?",
+      type: "textarea",
+      placeholder:
+        "Does it embody essence? Match emotional temperature? Universally recognizable?",
+    },
+  ]}
+/>
+
+## Exercise 2: Lens 2 — Developing Form
+
+Now take your metaphor and develop its composition.
+
+<PracticeForm
+  client:load
+  exerciseId="translate-ex-2"
+  title="Form Development"
+  fields={[
+    {
+      name: "spatial_arrangement",
+      label: "Spatial Arrangement",
+      type: "textarea",
+      placeholder:
+        "Orientation (vertical/horizontal/square)?\nLayers/Depth?\nWhat elements are in foreground, middle, background?",
+    },
+    {
+      name: "focal_structure",
+      label: "Focal Structure",
+      type: "textarea",
+      placeholder: "Where does the eye land first?\nHow does attention flow?",
+    },
+    {
+      name: "negative_space",
+      label: "Negative Space & Complexity",
+      type: "textarea",
+      placeholder:
+        "How much breathing room?\nSimple or intricate?\nWorks at thumbnail size?",
+    },
+    {
+      name: "form_description",
+      label: "Complete Form Description",
+      type: "textarea",
+      placeholder:
+        "Describe how your metaphor arranges in space (2-3 sentences)",
+    },
+  ]}
+/>
+
+## Exercise 3: Lens 3 — Adding Emotion
+
+Add emotional atmosphere through lighting, texture, and motion.
+
+<PracticeForm
+  client:load
+  exerciseId="translate-ex-3"
+  title="Emotional Atmosphere"
+  fields={[
+    {
+      name: "lighting",
+      label: "Lighting Quality",
+      type: "text",
+      placeholder: "Soft/harsh/ambient/contrast/dawn-dusk/bright/dark?",
+    },
+    {
+      name: "texture",
+      label: "Texture / Surface Quality",
+      type: "text",
+      placeholder: "Smooth/organic/atmospheric/geometric/grainy?",
+    },
+    {
+      name: "motion",
+      label: "Motion / Energy",
+      type: "text",
+      placeholder: "Still/flowing/dynamic/emerging?",
+    },
+    {
+      name: "color_temperature",
+      label: "Color Temperature",
+      type: "text",
+      placeholder: "Cool/warm/neutral? Example colors?",
+    },
+    {
+      name: "matches_emotional_temp",
+      label: "Matches Emotional Temperature from Lesson 2?",
+      type: "text",
+      placeholder:
+        "Does this atmosphere match your essence's emotional temperature?",
+    },
+  ]}
+/>
+
+## Exercise 4: Complete Visual Translation
+
+Synthesize all three lenses into one complete paragraph.
+
+<PracticeForm
+  client:load
+  exerciseId="translate-ex-4"
+  title="Complete Translation for Post 1"
+  fields={[
+    {
+      name: "complete_translation",
+      label: "Visual Concept (3-5 sentences)",
+      type: "textarea",
+      placeholder:
+        'Combine metaphor + form + emotion into a complete visual description.\n\nExample: "Three translucent horizontal layers suspended in space with soft ambient light passing vertically through them. The bottom layer is denser and darker (raw data), the middle layer has subtle texture and gentle glow (interpretation), and the top layer is lighter and refined (understanding). Cool color temperature, calm atmosphere, balanced composition with significant negative space between layers."',
+    },
+  ]}
+/>
+
+## Exercise 5: Second Post — Rapid Translation
+
+Now translate your second post more quickly, having practiced the process.
+
+<PracticeForm
+  client:load
+  exerciseId="translate-ex-5"
+  title="Post 2 Translation"
+  fields={[
+    {
+      name: "post_2_essence",
+      label: "Post 2 Essence",
+      type: "text",
+      placeholder: "Your essence from Lesson 2",
+    },
+    {
+      name: "post_2_metaphor",
+      label: "Metaphor",
+      type: "text",
+      placeholder: "What observable thing embodies this essence?",
+    },
+    {
+      name: "post_2_form",
+      label: "Form (brief)",
+      type: "textarea",
+      placeholder: "How it arranges in space, focal structure, complexity",
+    },
+    {
+      name: "post_2_emotion",
+      label: "Emotion (brief)",
+      type: "textarea",
+      placeholder: "Lighting, texture, motion, color temperature",
+    },
+    {
+      name: "post_2_complete",
+      label: "Complete Translation (3-5 sentences)",
+      type: "textarea",
+      placeholder: "Full visual concept ready for AI generation",
+    },
+  ]}
+/>
+
+## Exercise 6: Alternative Translations
+
+Good essence should generate multiple valid visual directions. Create 2 alternative translations for one of your posts.
+
+<PracticeForm
+  client:load
+  exerciseId="translate-ex-6"
+  title="Alternative Translations"
+  fields={[
+    {
+      name: "alt_a_metaphor",
+      label: "Alternative A: Different Metaphor",
+      type: "text",
+      placeholder:
+        "What's a completely different metaphor for the same essence?",
+    },
+    {
+      name: "alt_a_concept",
+      label: "Alternative A: Visual Concept",
+      type: "textarea",
+      placeholder: "Brief description of this alternative direction",
+    },
+    {
+      name: "alt_b_metaphor",
+      label: "Alternative B: Different Metaphor",
+      type: "text",
+      placeholder: "Another different metaphor",
+    },
+    {
+      name: "alt_b_concept",
+      label: "Alternative B: Visual Concept",
+      type: "textarea",
+      placeholder: "Brief description of this alternative direction",
+    },
+    {
+      name: "why_alternatives_matter",
+      label: "What This Proves",
+      type: "textarea",
+      placeholder:
+        "What does having multiple valid translations tell you about your essence?",
+    },
+  ]}
+/>
+
+## Example Walkthrough: Complete Translation Process
+
+Let me show you a complete example from start to finish.
+
+### Post: EAOS (Organizational Sensing)
+
+**ESSENCE:** "Translation that reveals what numbers hide"
+
+### LENS 1: Metaphor
+
+**Core Behavior:** Revealing, making visible, illuminating what's hidden
+
+**Metaphor Options:**
+
+1. Light through fog
+2. **Light through translucent layers** ✓
+3. Prism revealing spectrum
+4. Lens bringing blur into focus
+5. Transparent overlay
+6. X-ray showing structure
+
+**Selected:** Light through translucent layers
+
+**Why:**
+
+- • Embodies "interpretive layer" literally and conceptually
+- • Light = understanding/insight (universal)
+- • Layers = distinct phases (data → interpretation → meaning)
+- • Observable and visually rich
+- • Matches cool, calm emotional temperature
+
+### LENS 2: Form
+
+**Spatial Arrangement:**
+
+- • Three horizontal planes stacked with space between
+- • Vertical orientation (emphasizes flow/progression)
+- • Bottom layer: denser, darker
+- • Middle layer: translucent, textured
+- • Top layer: lighter, clearer
+
+**Focal Structure:**
+
+- • Eye enters at bottom (where data is)
+- • Travels upward through middle (where interpretation happens)
+- • Resolves at top (where understanding emerges)
+
+**Negative Space:**
+
+- • Significant space between layers (shows distinct phases)
+- • Breathing room emphasizes contemplation
+- • Simple enough for thumbnail
+
+### LENS 3: Emotion
+
+**Lighting:** Soft, diffused, ambient — gentle revelation (not dramatic)
+
+**Texture:** Smooth modern aesthetic with slight atmospheric quality
+
+**Motion:** Still, contemplative, patient emergence
+
+**Color:** Cool palette — blues, soft grays, perhaps teal accent
+
+**Mood:** Calm, legitimate, structured yet accessible
+
+### COMPLETE TRANSLATION:
+
+"Three translucent horizontal layers suspended in space with soft ambient light passing vertically through them. The bottom layer is denser and darker (representing raw data), the middle layer has subtle texture and a gentle glow (the interpretive work), and the top layer is lighter and more refined (understanding). Cool color palette with soft blues and grays, calm contemplative atmosphere, smooth modern aesthetic. Balanced composition with significant negative space between layers showing distinct phases of translation. Vertical format, minimal and clean."
+
+**This is ready for AI image generation.**
+
+## Success Checklist
+
+Before moving to the next page, verify:
+
+- [ ] I've translated both posts through all three lenses
+- [ ] Each translation has clear metaphor, form, and emotion
+- [ ] I've generated at least 2 alternative translations
+- [ ] My translations feel connected to essence (not random)
+- [ ] My concepts are specific enough to prompt AI
+
+## Next: Metaphor Families Reference
+
+The next page provides six proven metaphor families for common business and organizational concepts — a reference library to speed up your future translations.
+
+> _"Good essence should generate multiple valid visual directions."_

@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+import Header from '../components/Layout/Header.astro';
+import Sidebar from '../components/Navigation/Sidebar.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  currentPath?: string;
+}
+
+const { title, description = 'Master visual thinking in 20 minutes', currentPath } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>{title} | Visual Thinking Mastery</title>
+  </head>
+  <body class="min-h-screen font-sans">
+    <Header currentPath={currentPath} />
+
+    <div class="flex h-[calc(100vh-4rem)]">
+      <Sidebar currentPath={currentPath} />
+
+      <main class="flex-1 overflow-y-auto lg:ml-80">
+        <slot />
+      </main>
+    </div>
+  </body>
+</html>

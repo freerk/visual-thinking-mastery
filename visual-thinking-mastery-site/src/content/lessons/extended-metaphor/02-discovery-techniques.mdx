@@ -1,0 +1,374 @@
+---
+title: "Discovery Techniques"
+lessonNumber: 9
+step: "Extended"
+pageNumber: 2
+totalPages: 5
+pageType: "theory"
+timeEstimate: 15
+description: "Six systematic methods for finding metaphors"
+---
+
+import PracticeForm from "../../../components/Interactive/PracticeForm";
+
+## Six Discovery Techniques
+
+Learn systematic approaches to metaphor discovery.
+
+## Technique 1: Mining Your Domain
+
+Start where you are: Your industry has existing metaphors. Some are tired, some are underused.
+
+<PracticeForm
+  client:load
+  exerciseId="metaphor-domain-mining"
+  title="Domain Mining Exercise"
+  fields={[
+    {
+      name: 'my_domain',
+      label: 'My Domain/Industry',
+      type: 'text',
+      placeholder: 'Your field or industry'
+    },
+    {
+      name: 'common_metaphors',
+      label: 'Common Metaphors I See',
+      type: 'textarea',
+      placeholder: 'List 5+ metaphors commonly used in your domain'
+    },
+    {
+      name: 'overused',
+      label: 'Overused (Avoid)',
+      type: 'textarea',
+      placeholder: 'Which are clichés? Why avoid them?'
+    },
+    {
+      name: 'interesting',
+      label: 'Interesting (Could Develop)',
+      type: 'textarea',
+      placeholder: 'Which have potential if developed differently?'
+    },
+    {
+      name: 'technical_processes',
+      label: 'Technical Processes Laypeople Do Not Know',
+      type: 'textarea',
+      placeholder: 'What insider knowledge could become metaphors?'
+    }
+  ]}
+/>
+
+## Technique 2: Cross-Domain Mapping
+
+Look completely outside your field.
+
+<PracticeForm
+  client:load
+  exerciseId="metaphor-cross-domain"
+  title="Cross-Domain Exploration"
+  fields={[
+    {
+      name: 'concept',
+      label: 'Your Concept',
+      type: 'text',
+      placeholder: 'What abstract idea are you visualizing?'
+    },
+    {
+      name: 'nature',
+      label: 'Nature Domain',
+      type: 'textarea',
+      placeholder: 'Water, light, growth, weather, geological phenomena that match behavior'
+    },
+    {
+      name: 'physics',
+      label: 'Physics Domain',
+      type: 'textarea',
+      placeholder: 'Forces, energy, states, waves, systems that match behavior'
+    },
+    {
+      name: 'architecture',
+      label: 'Architecture Domain',
+      type: 'textarea',
+      placeholder: 'Structure, space, material, time phenomena that match'
+    },
+    {
+      name: 'music',
+      label: 'Music/Sound Domain',
+      type: 'textarea',
+      placeholder: 'Harmony, rhythm, composition, acoustics that match'
+    },
+    {
+      name: 'best_match',
+      label: 'Best 2-3 Matches',
+      type: 'textarea',
+      placeholder: 'Which feel most aligned with your concept behavior?'
+    }
+  ]}
+/>
+
+## Technique 3: Behavior Matching
+
+The systematic approach.
+
+### Step 1: Describe Concept as Behavior
+
+<PracticeForm
+  client:load
+  exerciseId="metaphor-behavior-matching"
+  title="Behavior Matching"
+  fields={[
+    {
+      name: 'concept',
+      label: 'Your Concept',
+      type: 'text',
+      placeholder: 'Abstract idea to visualize'
+    },
+    {
+      name: 'starts_with',
+      label: 'If this were a physical process, it would start with:',
+      type: 'textarea',
+      placeholder: 'Initial state or condition'
+    },
+    {
+      name: 'transforms_through',
+      label: 'Transform through:',
+      type: 'textarea',
+      placeholder: 'What process or change happens?'
+    },
+    {
+      name: 'ends_with',
+      label: 'End with:',
+      type: 'textarea',
+      placeholder: 'Final state or outcome'
+    },
+    {
+      name: 'key_action',
+      label: 'The key action is:',
+      type: 'textarea',
+      placeholder: 'What is the primary behavior?'
+    },
+    {
+      name: 'key_change',
+      label: 'The key change is:',
+      type: 'textarea',
+      placeholder: 'What fundamentally transforms?'
+    }
+  ]}
+/>
+
+### Step 2: Find Physical Phenomena
+
+<PracticeForm
+  client:load
+  exerciseId="metaphor-phenomena-match"
+  title="Physical Phenomena Matching"
+  fields={[
+    {
+      name: "behavior_sequence",
+      label: "Behavior Sequence (from above)",
+      type: "textarea",
+      placeholder: "Copy your behavior description",
+    },
+    {
+      name: "phenomenon_1",
+      label: "Physical Phenomenon Option 1",
+      type: "textarea",
+      placeholder: "What in the world does this EXACT sequence?",
+    },
+    {
+      name: "phenomenon_2",
+      label: "Physical Phenomenon Option 2",
+      type: "textarea",
+      placeholder: "Another natural/physical process that matches",
+    },
+    {
+      name: "phenomenon_3",
+      label: "Physical Phenomenon Option 3",
+      type: "textarea",
+      placeholder: "Third option",
+    },
+    {
+      name: "best_visual",
+      label: "Which Has Most Visual Potential?",
+      type: "textarea",
+      placeholder: "Which can be composed in interesting ways? Why?",
+    },
+  ]}
+/>
+
+## Technique 4: Sensory Translation
+
+Make abstract concrete by engaging senses.
+
+<PracticeForm
+  client:load
+  exerciseId="metaphor-sensory"
+  title="Sensory Translation"
+  fields={[
+    {
+      name: "concept",
+      label: "Your Concept",
+      type: "text",
+      placeholder: "Abstract idea",
+    },
+    {
+      name: "see",
+      label: "If I could SEE this concept, I would see:",
+      type: "textarea",
+      placeholder: "Visual qualities",
+    },
+    {
+      name: "touch",
+      label: "If I could TOUCH this concept, it would feel:",
+      type: "textarea",
+      placeholder: "Texture, weight, temperature",
+    },
+    {
+      name: "hear",
+      label: "If I could HEAR this concept, it would sound like:",
+      type: "textarea",
+      placeholder: "Sound qualities",
+    },
+    {
+      name: "temperature",
+      label: "If this concept had TEMPERATURE, it would be:",
+      type: "textarea",
+      placeholder: "Hot, cold, warm, cool, changing?",
+    },
+    {
+      name: "weight",
+      label: "If this concept had WEIGHT, it would feel:",
+      type: "textarea",
+      placeholder: "Heavy, light, dense, airy?",
+    },
+    {
+      name: "movement",
+      label: "If this concept moved through SPACE, it would move like:",
+      type: "textarea",
+      placeholder: "Fast, slow, flowing, jerky, expanding?",
+    },
+    {
+      name: "patterns",
+      label: "Patterns in Sensory Qualities",
+      type: "textarea",
+      placeholder:
+        "What repeats? What emerges? What metaphor do these point to?",
+    },
+  ]}
+/>
+
+## Technique 5: Reversal Thinking
+
+Sometimes metaphors emerge by looking at the opposite.
+
+<PracticeForm
+  client:load
+  exerciseId="metaphor-reversal"
+  title="Reversal Thinking"
+  fields={[
+    {
+      name: 'concept',
+      label: 'Your Concept',
+      type: 'text',
+      placeholder: 'Your idea'
+    },
+    {
+      name: 'opposite',
+      label: 'The OPPOSITE of this concept is:',
+      type: 'textarea',
+      placeholder: 'What is the contrary state?'
+    },
+    {
+      name: 'boundary',
+      label: 'At the BOUNDARY between concept and opposite:',
+      type: 'textarea',
+      placeholder: 'What happens at the threshold?'
+    },
+    {
+      name: 'transition',
+      label: 'TRANSITION process from opposite to concept:',
+      type: 'textarea',
+      placeholder: 'How does one become the other?'
+    },
+    {
+      name: 'visual_potential',
+      label: 'Visual Potential of This Transition:',
+      type: 'textarea',
+      placeholder: 'Can you visualize the change itself? How?'
+    }
+  ]}
+/>
+
+**Example:** Clarity Emerging
+
+```
+Opposite: Confusion, obscurity
+Boundary: The moment of "almost seeing it"
+Transition: Fog clearing, focus sharpening, pattern becoming visible
+Metaphor: The clearing process itself (not just before/after)
+```
+
+## Technique 6: Etymology & Language Mining
+
+Sometimes the metaphor is hiding in language.
+
+<PracticeForm
+  client:load
+  exerciseId="metaphor-etymology"
+  title="Etymology Mining"
+  fields={[
+    {
+      name: 'concept',
+      label: 'Your Concept/Key Word',
+      type: 'text',
+      placeholder: 'The main word you are exploring'
+    },
+    {
+      name: 'etymology',
+      label: 'Etymology of Key Word',
+      type: 'textarea',
+      placeholder: 'Look up origin - what does it literally mean?'
+    },
+    {
+      name: 'root_meaning',
+      label: 'Root Meaning',
+      type: 'textarea',
+      placeholder: 'What was the original, physical meaning?'
+    },
+    {
+      name: 'original_metaphor',
+      label: 'Original Metaphor Embedded in Word',
+      type: 'textarea',
+      placeholder: 'What physical image created this word?'
+    },
+    {
+      name: 'can_visualize',
+      label: 'Can I Visualize the ROOT Meaning?',
+      type: 'textarea',
+      placeholder: 'Yes/No - If yes, how?'
+    }
+  ]}
+/>
+
+**Example:** "Insight"
+
+```
+Etymology: "in" + "sight" = seeing into
+Root: Internal vision, seeing what's inside
+Original metaphor: Vision that penetrates surface
+Visual: Transparent layers revealing interior structure
+```
+
+## Practice Checkpoint
+
+Before moving to testing, verify:
+
+- [ ] I've tried at least 3 discovery techniques
+- [ ] I have 5+ metaphor candidates for my concept
+- [ ] I understand behavior-based vs. similarity-based thinking
+- [ ] I see how each technique reveals different angles
+
+## Next: Testing & Refining
+
+Continue to learn how to evaluate and refine your metaphor candidates.
+
+> _"Discovery is systematic, not magical. Use the techniques, find the metaphors."_

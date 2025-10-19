@@ -1,0 +1,71 @@
+---
+interface Props {
+  previous?: {
+    title: string;
+    href: string;
+  };
+  next?: {
+    title: string;
+    href: string;
+  };
+  currentPage: number;
+  totalPages: number;
+}
+
+const { previous, next, currentPage, totalPages } = Astro.props;
+---
+
+<nav class="border-t border-neutral-200 bg-white">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Progress indicator -->
+    <div class="mb-6">
+      <div class="flex justify-between text-sm text-neutral-600 mb-2">
+        <span>Page {currentPage} of {totalPages}</span>
+        <span>{Math.round((currentPage / totalPages) * 100)}% complete</span>
+      </div>
+      <div class="w-full bg-neutral-200 rounded-full h-2">
+        <div
+          class="bg-primary-600 h-2 rounded-full transition-all duration-300"
+          style={`width: ${(currentPage / totalPages) * 100}%`}
+        ></div>
+      </div>
+    </div>
+
+    <!-- Navigation buttons -->
+    <div class="flex justify-between items-center">
+      {previous ? (
+        <a
+          href={previous.href}
+          class="group flex items-center space-x-2 text-neutral-600 hover:text-primary-600 transition-colors"
+        >
+          <svg class="w-5 h-5 transform group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+          <div class="text-left">
+            <div class="text-xs text-neutral-500">Previous</div>
+            <div class="text-sm font-medium">{previous.title}</div>
+          </div>
+        </a>
+      ) : (
+        <div></div>
+      )}
+
+      {next ? (
+        <a
+          href={next.href}
+          class="group flex items-center space-x-2 text-neutral-600 hover:text-primary-600 transition-colors"
+        >
+          <div class="text-right">
+            <div class="text-xs text-neutral-500">Next</div>
+            <div class="text-sm font-medium">{next.title}</div>
+          </div>
+          <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      ) : (
+        <div></div>
+      )}
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,307 @@
+---
+title: "Practice Exercises"
+lessonNumber: 6
+step: "Reduce"
+pageNumber: 4
+totalPages: 5
+pageType: "practice"
+timeEstimate: 15
+description: "Reduction audit and testing for your visuals"
+---
+
+import PracticeForm from "../../../components/Interactive/PracticeForm";
+
+## Practice: Reducing Your Visuals
+
+Work through these exercises to simplify without losing meaning.
+
+## Exercise 1: Reduction Audit
+
+Identify all elements and classify them for potential removal.
+
+<PracticeForm
+  client:load
+  exerciseId="reduce-ex-1"
+  title="Element Audit"
+  fields={[
+    {
+      name: "all_elements",
+      label: "List All Elements in Your Visual",
+      type: "textarea",
+      placeholder:
+        "1. Three layers\n2. Light beam\n3. Background texture\n4. ...",
+    },
+    {
+      name: "classification",
+      label: "Classify Each Element",
+      type: "textarea",
+      placeholder:
+        "Element 1: Essential (carries core meaning)\nElement 2: Supporting (helps but not critical)\nElement 3: Decorative (looks nice, no meaning)",
+    },
+    {
+      name: "remove_candidates",
+      label: "High Priority Removals",
+      type: "textarea",
+      placeholder: "What decorative or redundant elements can be removed?",
+    },
+    {
+      name: "keep_essential",
+      label: "Must Keep (Essential to Essence)",
+      type: "textarea",
+      placeholder: "What absolutely must stay for essence to be clear?",
+    },
+  ]}
+/>
+
+## Exercise 2: Apply the Three Tests
+
+Test your visual against all three reduction criteria.
+
+<PracticeForm
+  client:load
+  exerciseId="reduce-ex-2"
+  title="Three Tests"
+  fields={[
+    {
+      name: "thumbnail_test",
+      label: "Test 1: Thumbnail (3cm size)",
+      type: "textarea",
+      placeholder:
+        "What's still visible:\nWhat becomes muddy:\nWhat needs to be larger/simpler:\nPasses? Yes/No",
+    },
+    {
+      name: "distance_test",
+      label: "Test 2: Distance (3 meters away)",
+      type: "textarea",
+      placeholder:
+        "What you see first:\nWhat registers second:\nWhat disappears:\nIs essence clear? Yes/No",
+    },
+    {
+      name: "five_second_test",
+      label: "Test 3: 5-Second Test",
+      type: "textarea",
+      placeholder:
+        "What would someone see immediately:\nWhat would they miss:\nWould they grasp main concept? Yes/No",
+    },
+    {
+      name: "all_pass",
+      label: "Do all three tests pass?",
+      type: "text",
+      placeholder: "Yes/No - If no, what needs adjustment?",
+    },
+  ]}
+/>
+
+## Exercise 3: The 50% Rule Challenge
+
+Force yourself to remove half of all elements.
+
+<PracticeForm
+  client:load
+  exerciseId="reduce-ex-3"
+  title="50% Rule"
+  fields={[
+    {
+      name: "current_count",
+      label: "Current Element Count",
+      type: "text",
+      placeholder: "How many distinct elements?",
+    },
+    {
+      name: "target_count",
+      label: "50% Reduced Count",
+      type: "text",
+      placeholder: "Half of current count",
+    },
+    {
+      name: "remove_list",
+      label: "Which 50% Would You Remove?",
+      type: "textarea",
+      placeholder: "List elements to remove (until you hit 50%)",
+    },
+    {
+      name: "keep_list",
+      label: "Which 50% Would You Keep?",
+      type: "textarea",
+      placeholder: "List essential elements (the other 50%)",
+    },
+    {
+      name: "essence_check",
+      label: "After removing 50%, is essence still clear?",
+      type: "textarea",
+      placeholder: "Yes/No/Partially - Explain what this reveals",
+    },
+  ]}
+/>
+
+## Exercise 4: Create Reduction Specification
+
+Document your complete reduction strategy.
+
+<PracticeForm
+  client:load
+  exerciseId="reduce-ex-4"
+  title="Reduction Specification"
+  fields={[
+    {
+      name: "original_elements",
+      label: "Original Elements",
+      type: "textarea",
+      placeholder: "What you started with (from amplified version)",
+    },
+    {
+      name: "remove",
+      label: "Remove (and why)",
+      type: "textarea",
+      placeholder: "Elements to remove and reason for each",
+    },
+    {
+      name: "keep",
+      label: "Keep (and why)",
+      type: "textarea",
+      placeholder: "Elements that remain and why they're essential",
+    },
+    {
+      name: "simplify",
+      label: "Simplify (not remove)",
+      type: "textarea",
+      placeholder: "Elements to make simpler rather than removing entirely",
+    },
+    {
+      name: "result",
+      label: "Describe Reduced Version",
+      type: "textarea",
+      placeholder: "What the simplified visual looks like",
+    },
+  ]}
+/>
+
+## Exercise 5: Reduction Strategies
+
+Choose and apply a reduction strategy.
+
+<PracticeForm
+  client:load
+  exerciseId="reduce-ex-5"
+  title="Strategy Application"
+  fields={[
+    {
+      name: "chosen_strategy",
+      label: "Which Strategy Are You Using?",
+      type: "text",
+      placeholder:
+        "50% Rule / Grayscale Return / Progressive Removal / Contrast Reduction",
+    },
+    {
+      name: "application",
+      label: "How You're Applying It",
+      type: "textarea",
+      placeholder: "Step-by-step process",
+    },
+    {
+      name: "results",
+      label: "Results",
+      type: "textarea",
+      placeholder: "What changed? What improved?",
+    },
+    {
+      name: "tests_after",
+      label: "Tests After Reduction",
+      type: "textarea",
+      placeholder:
+        "Thumbnail: Pass/Fail\nDistance: Pass/Fail\n5-Second: Pass/Fail",
+    },
+  ]}
+/>
+
+## Example: Complete Reduction Process
+
+### Original (Amplified) Visual
+
+**Elements:**
+
+1. Three horizontal layers
+2. Vertical light beam
+3. Texture on all three layers
+4. Background gradient
+5. Small particles between layers
+6. Multiple colors per layer
+7. Subtle glow effects
+8. Shadow beneath layers
+
+**Total: 8 distinct elements**
+
+### Classification
+
+**Essential:**
+
+- Three layers (core metaphor)
+- Light passing through (shows process)
+
+**Supporting:**
+
+- Texture on middle layer (emphasizes focal point)
+- Single color per layer (clarity)
+
+**Decorative:**
+
+- Background gradient (visual interest only)
+- Particles (over-detail)
+- Multiple colors (confusion)
+- Shadow (unnecessary depth)
+- Texture on all layers (over-amplification)
+- Extra glow effects (distracting)
+
+### Reduction Decision
+
+**Remove:**
+
+- Background gradient (decorative)
+- Particles (excessive detail)
+- Shadow (redundant)
+- Extra glows (over-amplification)
+- Texture from top/bottom layers (keep only on middle focal layer)
+
+**Simplify:**
+
+- One color per layer instead of gradients within layers
+
+**Keep:**
+
+- Three layers (essential)
+- Light beam (essential)
+- Subtle texture on middle layer only (supports focal point)
+- Clean color per layer (clarity)
+
+### Reduced Version
+
+**Final elements: 4 (from 8)**
+
+**Description:**
+Three clean horizontal layers with single colors each (dark blue bottom, medium teal middle with subtle texture, light blue top), vertical soft light passing through, clean white background.
+
+### Test Results
+
+✅ **Thumbnail:** Three distinct layers clearly visible, focal point (middle) obvious
+
+✅ **Distance:** Immediate read of "transformation through stages"
+
+✅ **5-Second:** "Something moving through layers, middle is where it happens"
+
+**All tests pass. Reduction complete.**
+
+## Success Checklist
+
+Before moving to AI tools, verify:
+
+- [ ] I've audited all elements
+- [ ] I've applied the three tests
+- [ ] I've tried the 50% rule
+- [ ] I have a complete reduction specification
+- [ ] My reduced visual passes all tests
+
+## Next: AI Tools
+
+The final page provides prompts for AI-assisted reduction and optimization.
+
+> _"Reduction complete when all three tests pass and you can let it go."_

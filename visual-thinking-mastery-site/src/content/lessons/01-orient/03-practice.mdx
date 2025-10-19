@@ -1,0 +1,239 @@
+---
+title: "Practice Exercises"
+lessonNumber: 1
+step: "Orient"
+pageNumber: 3
+totalPages: 4
+pageType: "practice"
+timeEstimate: 20
+description: "Hands-on practice orienting your own posts with structured exercises"
+---
+
+import PracticeForm from "../../../components/Interactive/PracticeForm";
+
+## Exercise 1: Orient Your First Post
+
+Take one of your LinkedIn posts and complete the orientation matrix.
+
+<PracticeForm
+  client:load
+  exerciseId="orient-ex-1"
+  title="Post 1 Orientation"
+  fields={[
+    {
+      name: "post_summary",
+      label: "Your Post Summary (2-3 sentences)",
+      type: "textarea",
+      placeholder: "What is your post about?",
+    },
+    {
+      name: "primary_purpose",
+      label: "Primary Purpose",
+      type: "text",
+      placeholder: "Attention / Understanding / Resonance",
+    },
+    {
+      name: "secondary_purpose",
+      label: "Secondary Purpose (if any)",
+      type: "text",
+      placeholder: "Optional secondary purpose",
+    },
+    {
+      name: "first_2_seconds",
+      label: "What it must achieve in first 2 seconds",
+      type: "textarea",
+      placeholder: "What should stop the scroll?",
+    },
+    {
+      name: "focused_attention",
+      label: "What it should achieve with focused attention",
+      type: "textarea",
+      placeholder: "What should they grasp after they stop?",
+    },
+  ]}
+/>
+
+## Exercise 2: Define Your Audience
+
+Understanding your audience in depth:
+
+<PracticeForm
+  client:load
+  exerciseId="orient-ex-2"
+  title="Audience Analysis"
+  fields={[
+    {
+      name: "who_are_they",
+      label: "Who are they? (roles, context)",
+      type: "textarea",
+      placeholder: "Strategic leaders, designers, etc.",
+    },
+    {
+      name: "knowledge_level",
+      label: "Current Knowledge Level",
+      type: "text",
+      placeholder: "Novice / Familiar / Expert",
+    },
+    {
+      name: "emotional_state",
+      label: "Current Emotional State",
+      type: "textarea",
+      placeholder: "Frustrated? Curious? Skeptical?",
+    },
+    {
+      name: "need_to_realize",
+      label: "What they need to realize",
+      type: "textarea",
+      placeholder: 'The "aha" moment you\'re creating',
+    },
+    {
+      name: "metaphor_sophistication",
+      label: "Metaphor Sophistication Level",
+      type: "text",
+      placeholder: "Literal / Symbolic / Abstract - what % of each?",
+    },
+  ]}
+/>
+
+## Exercise 3: Context & Constraints
+
+Where will this visual live and what are the constraints?
+
+<PracticeForm
+  client:load
+  exerciseId="orient-ex-3"
+  title="Context Analysis"
+  fields={[
+    {
+      name: "platform_format",
+      label: "Platform & Format",
+      type: "text",
+      placeholder: "LinkedIn feed, square format, etc.",
+    },
+    {
+      name: "size_constraint",
+      label: "Size Constraint",
+      type: "text",
+      placeholder: "Must work at thumbnail? Full-screen?",
+    },
+    {
+      name: "viewing_time",
+      label: "Viewing Time Expectation",
+      type: "text",
+      placeholder: "1-2 seconds? 5-10 seconds?",
+    },
+    {
+      name: "key_challenge",
+      label: "Key Challenge for This Visual",
+      type: "textarea",
+      placeholder: "What's the hardest thing to achieve?",
+    },
+    {
+      name: "success_looks_like",
+      label: "Success Looks Like",
+      type: "textarea",
+      placeholder: "How will you know it works?",
+    },
+  ]}
+/>
+
+## Exercise 4: Orientation Summary
+
+Combine everything into a one-sentence orientation statement:
+
+<PracticeForm
+  client:load
+  exerciseId="orient-ex-4"
+  title="Orientation Summary"
+  fields={[
+    {
+      name: "orientation_statement",
+      label: "Complete this sentence:",
+      type: "textarea",
+      placeholder:
+        'This visual needs to [PURPOSE] for [AUDIENCE] who [CONTEXT]\n\nExample: This visual needs to anchor the concept of "interpretive layer" for strategic leaders frustrated with data limitations who are scrolling LinkedIn and need something conceptually sophisticated but immediately graspable at thumbnail size.',
+    },
+  ]}
+/>
+
+## Example: Post About EAOS
+
+**Post Summary:**
+Organizations measure everything that can be counted, yet what moves those numbers often remains unseen. EAOS is the interpretive layer between measurement and understanding.
+
+**Orientation:**
+
+### Purpose
+
+- **Primary:** Understanding
+- **Secondary:** Resonance
+- **First 2 seconds:** Create visual intrigue that suggests "something between two states"
+- **Focused attention:** Anchor the concept of an interpretive layer that reveals what's hidden
+
+### Audience
+
+- **Who:** Strategic leaders, org designers, data-aware professionals
+- **Knowledge:** Familiar/Expert - understand measurement, sensing data limitations
+- **Emotional State:** Frustrated with incomplete data, curious about alternatives, slightly skeptical
+- **Need to Realize:** There's a rigorous, structured way to access organizational emotion
+- **Sophistication:** 70% Symbolic, 20% Literal, 10% Abstract
+
+### Context
+
+- **Platform:** LinkedIn feed, square or vertical format
+- **Size:** Must work at thumbnail (3cm on mobile)
+- **Viewing:** 1-2 sec to stop scroll, 5-10 sec to grasp concept
+- **Challenge:** Stand out without being gimmicky, be conceptual without being vague
+- **Success:** Someone stops scrolling, immediately grasps "oh, something revelatory between layers"
+
+**One-Sentence Orientation:**
+This visual needs to anchor the concept of "interpretive layer" for strategic leaders frustrated with data limitations who are scrolling LinkedIn and need something conceptually sophisticated but immediately graspable at thumbnail size.
+
+## Exercise 5: Create Your Reusable Template
+
+Based on what you've learned, create a template you can use for every future visual:
+
+<PracticeForm
+  client:load
+  exerciseId="orient-ex-5"
+  title="Your Reusable Orientation Template"
+  fields={[
+    {
+      name: "typical_audience",
+      label: "Your Typical Audience",
+      type: "textarea",
+      placeholder: "Who do you usually create visuals for?",
+    },
+    {
+      name: "typical_platform",
+      label: "Your Typical Platform/Context",
+      type: "text",
+      placeholder: "LinkedIn? Presentations? Articles?",
+    },
+    {
+      name: "typical_constraints",
+      label: "Your Typical Constraints",
+      type: "textarea",
+      placeholder: "What constraints do you usually face?",
+    },
+    {
+      name: "sophistication_level",
+      label: "Your Audience's Sophistication Level",
+      type: "text",
+      placeholder: "Can they handle symbolic metaphors?",
+    },
+  ]}
+/>
+
+## Success Checklist
+
+Before moving to the next lesson, verify:
+
+- [ ] I can clearly state the primary purpose of any visual
+- [ ] I understand the three purposes (Attention, Understanding, Resonance)
+- [ ] I can analyze my audience's knowledge, emotional state, and needs
+- [ ] I understand context constraints (platform, size, viewing time)
+- [ ] I've completed orientation for at least one post
+- [ ] I have a reusable orientation template ready
+
+**Next:** Learn how to use AI to refine your orientation thinking and generate prompts.

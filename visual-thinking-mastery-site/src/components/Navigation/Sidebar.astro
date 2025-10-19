@@ -1,0 +1,309 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '' } = Astro.props;
+
+// Fetch all lesson pages and group by lesson
+const allLessons = await getCollection('lessons');
+const lessonsByNumber = allLessons.reduce((acc, lesson) => {
+  const num = lesson.data.lessonNumber;
+  if (!acc[num]) acc[num] = [];
+  acc[num].push(lesson);
+  return acc;
+}, {} as Record<number, typeof allLessons>);
+
+// Sort pages within each lesson
+Object.values(lessonsByNumber).forEach(pages => {
+  pages.sort((a, b) => a.data.pageNumber - b.data.pageNumber);
+});
+
+// Extract the base lesson path from currentPath (e.g., "/lessons/01-orient" from "/lessons/01-orient/02-coordinates")
+const currentLessonPath = currentPath.match(/^\/lessons\/([^\/]+)/)?.[0] || '';
+const currentLessonNumber = allLessons.find(l => currentPath.includes(l.slug))?.data.lessonNumber;
+
+// Define course structure with lesson numbers for mapping to subpages
+const courseStructure = [
+  {
+    title: 'Core Learning Path',
+    items: [
+      { number: 1, lessonNumber: 1, title: 'Orient', subtitle: 'The Foundation', href: '/lessons/01-orient/01-overview', pages: 4 },
+      { number: 2, lessonNumber: 2, title: 'Extract', subtitle: 'Finding Essence', href: '/lessons/02-extract/01-overview', pages: 5 },
+      { number: 3, lessonNumber: 3, title: 'Translate', subtitle: 'Metaphor Alchemy', href: '/lessons/03-translate/01-overview', pages: 6 },
+      { number: 4, lessonNumber: 4, title: 'Compose', subtitle: 'Structure Before Style', href: '/lessons/04-compose/01-overview', pages: 5 },
+      { number: 5, lessonNumber: 5, title: 'Amplify', subtitle: 'Visual Language', href: '/lessons/05-amplify/01-overview', pages: 6 },
+      { number: 6, lessonNumber: 6, title: 'Reduce', subtitle: 'The Art of Subtraction', href: '/lessons/06-reduce/01-overview', pages: 5 },
+      { number: 7, lessonNumber: 7, title: 'Align', subtitle: 'Emotional Truth Check', href: '/lessons/07-align/01-overview', pages: 4 },
+    ]
+  },
+  {
+    title: 'Extended Learning',
+    items: [
+      { lessonNumber: 8, title: 'Bait + Hook Design', subtitle: 'Attention & recognition mechanics', href: '/lessons/extended-bait-hook/01-overview', pages: 5 },
+      { lessonNumber: 9, title: 'Metaphor Discovery', subtitle: 'Creative exploration techniques', href: '/lessons/extended-metaphor/01-overview', pages: 5 },
+    ]
+  },
+  {
+    title: 'Practical Toolkit',
+    items: [
+      { lessonNumber: 11, title: 'Building Your Toolkit', subtitle: 'Workflows, templates & prompts', href: '/lessons/toolkit-building/01-overview', pages: 5 },
+      { lessonNumber: 12, title: 'Visual Taxonomy', subtitle: 'Format guide', href: '/lessons/toolkit-taxonomy/01-overview', pages: 1 },
+      { lessonNumber: 13, title: 'Brand Guidelines', subtitle: 'Working with constraints', href: '/lessons/toolkit-brand/01-overview', pages: 1 },
+    ]
+  },
+  {
+    title: 'References',
+    items: [
+      { lessonNumber: 14, title: 'Research & Reading', subtitle: 'Academic foundation', href: '/lessons/reference-research/01-overview', pages: 1 },
+    ]
+  }
+];
+---
+
+<!-- Mobile overlay -->
+<div id="sidebar-overlay" class="fixed inset-0 bg-neutral-900 bg-opacity-50 z-30 lg:hidden hidden"></div>
+
+<!-- Sidebar -->
+<aside
+  id="sidebar"
+  class="fixed top-16 left-0 z-30 w-80 h-[calc(100vh-4rem)] bg-white border-r border-neutral-200 transform transition-transform duration-300 ease-in-out -translate-x-full lg:translate-x-0"
+>
+  <div class="h-full flex flex-col">
+    <!-- Collapse button (desktop only) -->
+    <div class="hidden lg:flex justify-end px-3 py-3 border-b border-neutral-200">
+      <button
+        id="sidebar-collapse-button"
+        type="button"
+        class="p-2 rounded-md text-neutral-500 hover:text-neutral-700 hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
+        title="Collapse sidebar"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="flex-1 px-3 pb-4 overflow-y-auto">
+      <nav class="space-y-6 py-6">
+      {courseStructure.map((section) => (
+        <div>
+          <h3 class="px-3 text-xs font-semibold text-neutral-500 uppercase tracking-wider mb-3">
+            {section.title}
+          </h3>
+          <div class="space-y-1">
+            {section.items.map((item) => {
+              const lessonNum = item.lessonNumber;
+              const subpages = lessonsByNumber[lessonNum] || [];
+              const isLessonActive = currentLessonNumber === lessonNum;
+              const lessonHref = item.href.split('/').slice(0, -1).join('/');
+
+              return (
+                <div>
+                  {/* Main lesson item */}
+                  <div class="flex items-center">
+                    <a
+                      href={item.href}
+                      class={`
+                        group flex items-center flex-1 px-3 py-2 text-sm font-medium rounded-md transition-colors
+                        ${isLessonActive
+                          ? 'bg-primary-50 text-primary-700'
+                          : 'text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900'
+                        }
+                      `}
+                    >
+                      {'number' in item && (
+                        <span class={`
+                          flex-shrink-0 w-6 h-6 flex items-center justify-center rounded-full text-xs font-bold mr-3
+                          ${isLessonActive
+                            ? 'bg-primary-600 text-white'
+                            : 'bg-neutral-200 text-neutral-600 group-hover:bg-primary-100 group-hover:text-primary-700'
+                          }
+                        `}>
+                          {item.number}
+                        </span>
+                      )}
+                      <div class="flex-1 min-w-0">
+                        <div class="truncate">{item.title}</div>
+                        {'subtitle' in item && (
+                          <div class="text-xs text-neutral-500 truncate">{item.subtitle}</div>
+                        )}
+                      </div>
+                      {'pages' in item && (
+                        <span class="ml-2 text-xs text-neutral-400">{item.pages}p</span>
+                      )}
+                    </a>
+                    {/* Chevron toggle button */}
+                    <button
+                      type="button"
+                      class="lesson-toggle p-2 text-neutral-400 hover:text-neutral-600 transition-colors"
+                      data-lesson-number={lessonNum}
+                      aria-label="Toggle lesson pages"
+                    >
+                      <svg class="w-4 h-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
+
+                  {/* Subpages (expandable) */}
+                  <div
+                    class={`lesson-subpages ml-9 mt-1 space-y-1 overflow-hidden transition-all duration-200 ${isLessonActive ? '' : 'hidden'}`}
+                    data-lesson-number={lessonNum}
+                  >
+                    {subpages.map((page) => {
+                      const pageHref = `/lessons/${page.slug}`;
+                      const isPageActive = currentPath === pageHref;
+                      return (
+                        <a
+                          href={pageHref}
+                          class={`
+                            block px-3 py-1.5 text-xs rounded-md transition-colors
+                            ${isPageActive
+                              ? 'bg-primary-100 text-primary-700 font-medium'
+                              : 'text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900'
+                            }
+                          `}
+                        >
+                          {page.data.title}
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </nav>
+
+      <!-- Progress indicator at bottom -->
+      <div class="sticky bottom-0 bg-white border-t border-neutral-200 p-4 mt-6">
+        <div class="text-xs text-neutral-500 mb-2">Overall Progress</div>
+        <div class="w-full bg-neutral-200 rounded-full h-2">
+          <div class="bg-primary-600 h-2 rounded-full" style="width: 0%"></div>
+        </div>
+        <div class="text-xs text-neutral-500 mt-1">0% Complete</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- Expand button (shows when sidebar is collapsed) -->
+<button
+  id="sidebar-expand-button"
+  type="button"
+  class="hidden fixed top-20 left-4 z-30 p-2 bg-white rounded-md shadow-lg border border-neutral-200 text-neutral-700 hover:text-neutral-900 hover:bg-neutral-50 focus:outline-none focus:ring-2 focus:ring-primary-500"
+  title="Expand sidebar"
+>
+  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+  </svg>
+</button>
+
+<style>
+  /* No custom styles needed - using Tailwind utility classes */
+</style>
+
+<script>
+  // Sidebar collapse/expand functionality (desktop only)
+  const sidebar = document.getElementById('sidebar');
+  const collapseButton = document.getElementById('sidebar-collapse-button');
+  const expandButton = document.getElementById('sidebar-expand-button');
+  const mainContent = document.querySelector('main');
+
+  if (sidebar && collapseButton && expandButton && mainContent) {
+    // Collapse sidebar
+    collapseButton.addEventListener('click', () => {
+      sidebar.classList.add('-translate-x-full');
+      expandButton.classList.remove('hidden');
+      mainContent.classList.remove('lg:ml-80');
+    });
+
+    // Expand sidebar
+    expandButton.addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full');
+      expandButton.classList.add('hidden');
+      mainContent.classList.add('lg:ml-80');
+    });
+  }
+
+  // Lesson expand/collapse functionality
+  const STORAGE_KEY = 'sidebar-expanded-lessons';
+
+  // Load expanded state from localStorage
+  function getExpandedLessons(): Set<number> {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      return stored ? new Set(JSON.parse(stored)) : new Set();
+    } catch {
+      return new Set();
+    }
+  }
+
+  // Save expanded state to localStorage
+  function saveExpandedLessons(expanded: Set<number>) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(expanded)));
+    } catch {
+      // Ignore localStorage errors
+    }
+  }
+
+  // Toggle lesson expansion
+  function toggleLesson(lessonNumber: number, expanded: Set<number>) {
+    const subpages = document.querySelector(`.lesson-subpages[data-lesson-number="${lessonNumber}"]`);
+    const toggle = document.querySelector(`.lesson-toggle[data-lesson-number="${lessonNumber}"] svg`);
+
+    if (!subpages || !toggle) return;
+
+    if (expanded.has(lessonNumber)) {
+      // Collapse
+      expanded.delete(lessonNumber);
+      subpages.classList.add('hidden');
+      toggle.classList.remove('rotate-90');
+    } else {
+      // Expand
+      expanded.add(lessonNumber);
+      subpages.classList.remove('hidden');
+      toggle.classList.add('rotate-90');
+    }
+
+    saveExpandedLessons(expanded);
+  }
+
+  // Initialize on page load
+  document.addEventListener('DOMContentLoaded', () => {
+    const expandedLessons = getExpandedLessons();
+
+    // Set up toggle buttons
+    document.querySelectorAll('.lesson-toggle').forEach((button) => {
+      const lessonNumber = parseInt(button.getAttribute('data-lesson-number') || '0');
+
+      // Apply saved/initial state
+      const subpages = document.querySelector(`.lesson-subpages[data-lesson-number="${lessonNumber}"]`);
+      const toggle = button.querySelector('svg');
+
+      if (subpages && toggle) {
+        const isExpanded = !subpages.classList.contains('hidden');
+        if (isExpanded) {
+          expandedLessons.add(lessonNumber);
+          toggle.classList.add('rotate-90');
+        }
+      }
+
+      // Add click handler
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleLesson(lessonNumber, expandedLessons);
+      });
+    });
+
+    // Save initial state
+    saveExpandedLessons(expandedLessons);
+  });
+</script>

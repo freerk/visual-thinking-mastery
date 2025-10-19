@@ -1,0 +1,140 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+
+const lessons = [
+  { number: 1, title: 'Orient', subtitle: 'The Foundation', time: 40, pages: 4, href: '/lessons/01-orient/01-overview' },
+  { number: 2, title: 'Extract', subtitle: 'Finding Essence', time: 45, pages: 5, href: '/lessons/02-extract/01-overview' },
+  { number: 3, title: 'Translate', subtitle: 'Metaphor Alchemy', time: 45, pages: 6, href: '/lessons/03-translate/01-overview' },
+  { number: 4, title: 'Compose', subtitle: 'Structure Before Style', time: 40, pages: 5, href: '/lessons/04-compose/01-overview' },
+  { number: 5, title: 'Amplify', subtitle: 'Visual Language', time: 35, pages: 6, href: '/lessons/05-amplify/01-overview' },
+  { number: 6, title: 'Reduce', subtitle: 'The Art of Subtraction', time: 30, pages: 5, href: '/lessons/06-reduce/01-overview' },
+  { number: 7, title: 'Align', subtitle: 'Emotional Truth Check', time: 30, pages: 4, href: '/lessons/07-align/01-overview' },
+];
+---
+
+<MainLayout title="Course Home" description="Master the art of translating abstract ideas into compelling visuals in 20-30 minutes using AI tools.">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Hero section -->
+    <div class="text-center mb-16">
+      <h1 class="text-5xl font-bold text-neutral-900 mb-4">
+        Visual Thinking Mastery
+      </h1>
+      <p class="text-xl text-neutral-600 mb-8 max-w-3xl mx-auto">
+        Master the art of translating abstract ideas into compelling visuals in 20-30 minutes using AI tools.
+      </p>
+      <div class="flex justify-center space-x-4">
+        <a href="/lessons/01-orient/01-overview" class="btn-primary">
+          Start Learning
+        </a>
+        <a href="#course-structure" class="btn-secondary">
+          View Structure
+        </a>
+      </div>
+    </div>
+
+    <!-- What you'll learn -->
+    <div class="bg-white rounded-lg shadow-sm border border-neutral-200 p-8 mb-12">
+      <h2 class="text-2xl font-bold text-neutral-900 mb-6">What You'll Learn</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="flex">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mr-4">
+            <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-semibold text-neutral-900 mb-1">7-Step Visual Thinking Process</h3>
+            <p class="text-neutral-600 text-sm">A systematic approach from idea to finished visual</p>
+          </div>
+        </div>
+        <div class="flex">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mr-4">
+            <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-semibold text-neutral-900 mb-1">AI-Powered Workflows</h3>
+            <p class="text-neutral-600 text-sm">Leverage Midjourney, DALL·E, and Claude effectively</p>
+          </div>
+        </div>
+        <div class="flex">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mr-4">
+            <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-semibold text-neutral-900 mb-1">20-Minute Visual Creation</h3>
+            <p class="text-neutral-600 text-sm">Speed workflow from concept to completion</p>
+          </div>
+        </div>
+        <div class="flex">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mr-4">
+            <svg class="w-6 h-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-semibold text-neutral-900 mb-1">Reusable Toolkit</h3>
+            <p class="text-neutral-600 text-sm">Templates, prompts, and metaphor vocabulary</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Course structure -->
+    <div id="course-structure" class="mb-12">
+      <h2 class="text-3xl font-bold text-neutral-900 mb-8">Core Learning Path</h2>
+      <div class="grid gap-4">
+        {lessons.map((lesson) => (
+          <a
+            href={lesson.href}
+            class="block bg-white rounded-lg shadow-sm border border-neutral-200 p-6 hover:shadow-md hover:border-primary-300 transition-all group"
+          >
+            <div class="flex items-start">
+              <div class="flex-shrink-0 w-12 h-12 bg-primary-600 text-white rounded-lg flex items-center justify-center text-lg font-bold mr-4">
+                {lesson.number}
+              </div>
+              <div class="flex-1">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <h3 class="text-lg font-semibold text-neutral-900 group-hover:text-primary-600 transition-colors">
+                      {lesson.title} — {lesson.subtitle}
+                    </h3>
+                    <div class="flex items-center space-x-4 mt-2 text-sm text-neutral-500">
+                      <span class="flex items-center">
+                        <svg class="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        {lesson.time} min
+                      </span>
+                      <span>{lesson.pages} pages</span>
+                    </div>
+                  </div>
+                  <svg class="w-6 h-6 text-neutral-400 group-hover:text-primary-600 group-hover:translate-x-1 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="bg-primary-600 rounded-lg p-8 text-center text-white">
+      <h2 class="text-2xl font-bold mb-4">Ready to Master Visual Thinking?</h2>
+      <p class="text-primary-100 mb-6 max-w-2xl mx-auto">
+        Start with Lesson 1 and work through the 7-step process at your own pace. Each lesson builds on the previous one.
+      </p>
+      <a href="/lessons/01-orient/01-overview" class="inline-flex items-center px-6 py-3 bg-white text-primary-600 font-semibold rounded-md hover:bg-primary-50 transition-colors">
+        Begin Lesson 1: Orient
+        <svg class="w-5 h-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</MainLayout>

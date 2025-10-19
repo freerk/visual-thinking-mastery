@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(do sed -i '' 's/lessonNumber: 9/lessonNumber: 10/' \"$file\")",
+      "Bash(do sed -i '' 's/lessonNumber: 10/lessonNumber: 11/' \"$file\")",
+      "Bash(do sed -i '' 's/lessonNumber: 11/lessonNumber: 12/' \"$file\")",
+      "Bash(do sed -i '' 's/lessonNumber: 12/lessonNumber: 13/' \"$file\")",
+      "Bash(do sed -i '' 's/lessonNumber: 10/lessonNumber: 9/' \"$file\")",
+      "Bash(do sed -i '' 's/lessonNumber: 9/lessonNumber: 11/' \"$file\")",
+      "Bash(do sed -i '' 's/lessonNumber: 13/lessonNumber: 12/' \"$file\")",
+      "Bash(do sed -i '' 's/lessonNumber: 11/lessonNumber: 13/' \"$file\")",
+      "Bash(do sed -i '' 's/lessonNumber: 12/lessonNumber: 14/' \"$file\")",
+      "Bash(do sed -i '' 's/step: \"\"Advanced\"\"/step: \"\"Extended\"\"/' \"$file\")",
+      "Bash(do sed -i '' 's/step: \"\"Bonus\"\"/step: \"\"Extended\"\"/' \"$file\")",
+      "Bash(do sed -i '' 's/step: \"\"Bonus\"\"/step: \"\"Toolkit\"\"/' \"$file\")",
+      "Bash(do sed -i '' 's/step: \"\"Appendix\"\"/step: \"\"Toolkit\"\"/' \"$file\")",
+      "Bash(do sed -i '' 's/step: \"\"Appendix\"\"/step: \"\"Reference\"\"/' \"$file\")"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
